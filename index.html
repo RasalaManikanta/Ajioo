@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Premium Luxury Fashion E-Commerce</title>
+  <meta name="description" content="Discover AURA's premium luxury fashion collection. Curated designer clothes, street sneakers, high-end accessories, and lookbooks.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <!-- Custom inline tweaks for Homepage sections -->
+  <style>
+    /* Hero section styles */
+    .hero-section {
+      position: relative;
+      height: 85vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--dark-gradient);
+      color: white;
+    }
+    
+    .hero-glow-overlay {
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 50%;
+      height: 60%;
+      background: radial-gradient(circle, rgba(255, 63, 108, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    
+    @media (max-width: 991px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-visuals {
+        display: none;
+      }
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent-color);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    
+    .hero-visuals {
+      position: relative;
+      height: 450px;
+    }
+    
+    .hero-img-card {
+      position: absolute;
+      width: 250px;
+      height: 350px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    }
+    
+    .hero-card-1 {
+      top: 0;
+      left: 10%;
+      z-index: 2;
+      transform: rotate(-6deg);
+    }
+    
+    .hero-card-2 {
+      bottom: 0;
+      right: 15%;
+      z-index: 1;
+      transform: rotate(6deg);
+    }
+    
+    /* Category grid bubbles */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .category-circle {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition-speed) var(--transition-bezier);
+    }
+    
+    .category-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-speed) var(--transition-bezier);
+    }
+    
+    .category-card:hover .category-circle {
+      transform: translateY(-8px) scale(1.05);
+      border-color: var(--accent-color);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .category-card:hover .category-circle img {
+      transform: scale(1.12);
+    }
+    
+    .category-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Top Deals Flash Sale */
+    .deals-section {
+      background: var(--dark-gradient);
+      color: white;
+      border-radius: var(--border-radius-lg);
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+      margin: 4rem auto;
+      max-width: 1300px;
+      width: calc(100% - 4rem);
+    }
+    
+    @media (max-width: 768px) {
+      .deals-section {
+        padding: 2.5rem 1.5rem;
+        margin: 2rem auto;
+        width: calc(100% - 2rem);
+      }
+    }
+    
+    .deals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    
+    @media (max-width: 991px) {
+      .deals-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+    
+    .timer-container {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    @media (max-width: 991px) {
+      .timer-container {
+        justify-content: center;
+      }
+    }
+    
+    .timer-block {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius-sm);
+      width: 70px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+    }
+    
+    .timer-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    
+    .timer-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+    
+    /* Premium horizontal collections */
+    .collection-slider-wrapper {
+      position: relative;
+      margin-top: 2rem;
+    }
+    
+    .collection-slider-track {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scrollbar-width: none; /* Firefox */
+      scroll-snap-type: x mandatory;
+    }
+    
+    .collection-slider-track::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .collection-slide-card {
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      position: relative;
+      height: 420px;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+    }
+    
+    .collection-slide-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-speed) ease;
+    }
+    
+    .collection-slide-card:hover img {
+      transform: scale(1.08);
+    }
+    
+    .collection-slide-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    /* Lookbook magazine layout */
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 3rem;
+    }
+    
+    .lookbook-portrait {
+      position: relative;
+      height: 600px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .lookbook-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .lookbook-collage {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    .lookbook-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+    }
+    
+    .lookbook-row.rev {
+      grid-template-columns: 1fr 1.2fr;
+    }
+    
+    .lookbook-item {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      height: 280px;
+    }
+    
+    .lookbook-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    
+    .lookbook-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .lookbook-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    
+    /* Review carousel styling */
+    .review-slider {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1.5rem 0.5rem;
+      scrollbar-width: none;
+    }
+    
+    .review-slider::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .review-card {
+      flex: 0 0 380px;
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    
+    @media (max-width: 480px) {
+      .review-card {
+        flex: 0 0 100%;
+      }
+    }
+    
+    .review-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-color);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    /* Newsletter card */
+    .newsletter-card {
+      border-radius: var(--border-radius-lg);
+      padding: 4.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      background: var(--bg-color);
+      padding: 0.5rem;
+      border-radius: 50px;
+      border: 1px solid var(--card-border);
+      width: 100%;
+      max-width: 550px;
+      box-shadow: var(--shadow-soft);
+    }
+    
+    .newsletter-input {
+      flex: 1;
+      padding: 0.8rem 1.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .newsletter-btn {
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+    
+    /* Dynamic active filter states */
+    .filter-tab {
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .filter-tab.active {
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      border-color: var(--primary-color);
+    }
+    
+    /* Slider controls styling */
+    .slider-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--secondary-color);
+      box-shadow: var(--shadow-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .slider-arrow-btn:hover {
+      background: var(--accent-gradient);
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .slider-arrow-left {
+      left: -15px;
+    }
+    
+    .slider-arrow-right {
+      right: -15px;
+    }
+    
+    /* Footer layout styling */
+    .footer {
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      padding: 6rem 0 3rem;
+      border-top: 1px solid var(--card-border);
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr) 1.5fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    
+    @media (max-width: 991px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .footer-col h4 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      color: var(--accent-color);
+    }
+    
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    
+    .footer-col ul a {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    
+    .footer-col ul a:hover {
+      opacity: 1;
+      padding-left: 5px;
+      color: var(--accent-color);
+    }
+    
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .social-icon:hover {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar Wrapper -->
+  <header class="header-wrapper">
+    <nav class="navbar container">
+      <!-- Logo -->
+      <a href="./index.html" class="logo">AURA</a>
+      
+      <!-- Desktop Menu Links -->
+      <ul class="nav-menu">
+        <li class="nav-item mega">
+          <a href="#" class="nav-link" onclick="handleCategoryLink('Men')">Men</a>
+          <!-- Mega Menu Dropdown -->
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>Clothing</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Wool Blazers</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Trench Coats</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Sweatshirts</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Polo Shirts</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Footwear</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Sneakers')">Luxury Sneakers</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Sneakers')">Leather Boots</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Sneakers')">Loafers</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Brands</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Valentino</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Burberry</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Amiri</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Trending</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Fall Lookbook</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Streetwear Selection</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Men')">Athleisure Pack</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Essentials</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Accessories')">Chronographs</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Accessories')">Leather Belts</a></li>
+              </ul>
+            </div>
+            <div class="mega-promo">
+              <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=300" alt="Men Promo" />
+              <div class="mega-promo-content">
+                <h5>Classic Tailoring</h5>
+                <p>30% Off Wool suits</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item mega">
+          <a href="#" class="nav-link" onclick="handleCategoryLink('Women')">Women</a>
+          <div class="mega-menu">
+            <div class="mega-column">
+              <h4>Clothing</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Plissé Dresses</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Maxi Dresses</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Silk Blouses</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Handbags</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Accessories')">Luxury Tote Bags</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Accessories')">Clutches</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Brands</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Givenchy</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Chloé</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Prada</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Ethnic Special</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Ethnic')">Sabyasachi Anarkalis</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Ethnic')">Designer Sarees</a></li>
+              </ul>
+            </div>
+            <div class="mega-column">
+              <h4>Trending</h4>
+              <ul>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Boho Chic Selection</a></li>
+                <li><a href="#" onclick="handleCategoryLink('Women')">Cocktail Outfits</a></li>
+              </ul>
+            </div>
+            <div class="mega-promo">
+              <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=300" alt="Women Promo" />
+              <div class="mega-promo-content">
+                <h5>Givenchy Silk</h5>
+                <p>Curated Cocktail Midi Dresses</p>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#" class="nav-link" onclick="handleCategoryLink('Kids')">Kids</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" onclick="handleCategoryLink('Accessories')">Beauty</a></li>
+        <li class="nav-item"><a href="#" class="nav-link" onclick="handleCategoryLink('Home Decor')">Home Decor</a></li>
+      </ul>
+      
+      <!-- Action utilities (search, dark toggle, wishlist, cart, profile) -->
+      <div class="nav-actions">
+        <!-- Live Search Field -->
+        <div class="search-container">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" placeholder="Search brands, styles...">
+        </div>
+        
+        <!-- Dark Mode Toggle Button -->
+        <button class="nav-action-btn theme-toggle" aria-label="Toggle theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        
+        <!-- Wishlist -->
+        <a href="./wishlist.html" class="nav-action-btn wishlist-icon-wrapper" aria-label="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-count wishlist-count-badge">0</span>
+        </a>
+        
+        <!-- Cart -->
+        <a href="./cart.html" class="nav-action-btn cart-icon-wrapper" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge-count cart-count-badge">0</span>
+        </a>
+        
+        <!-- Profile Dashboard -->
+        <a href="./profile.html" class="nav-action-btn profile-nav-link" aria-label="My Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        
+        <!-- Mobile hamburger -->
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" class="search-input" placeholder="Search brands, styles...">
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="#" class="nav-link" onclick="handleCategoryLink('Men')">Men</a></li>
+      <li><a href="#" class="nav-link" onclick="handleCategoryLink('Women')">Women</a></li>
+      <li><a href="#" class="nav-link" onclick="handleCategoryLink('Kids')">Kids</a></li>
+      <li><a href="#" class="nav-link" onclick="handleCategoryLink('Accessories')">Beauty & accessories</a></li>
+      <li><a href="#" class="nav-link" onclick="handleCategoryLink('Home Decor')">Home Decor</a></li>
+      <li><a href="./profile.html" class="nav-link profile-nav-link">My Profile</a></li>
+      <li><a href="./wishlist.html" class="nav-link">My Wishlist</a></li>
+      <li><a href="./cart.html" class="nav-link">My Cart</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Banner Section -->
+  <section class="hero-section">
+    <div class="hero-glow-overlay"></div>
+    <div class="container hero-grid">
+      <div class="hero-content anim-slide-up">
+        <span class="hero-subtitle">Premium Fall / Winter Collection</span>
+        <h1 class="hero-title">Elevate Your Signature Aura</h1>
+        <p style="font-size: 1.1rem; opacity: 0.8; margin-bottom: 2.5rem; max-width: 500px;">
+          Unveil an outstanding selection of handcrafted designer suits, silk flowing dresses, and luxury streetwear. Curated exclusively for those who demand excellence.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#catalog-section" class="btn btn-primary" onclick="handleCategoryLink('Men')">Shop Men</a>
+          <a href="#catalog-section" class="btn btn-outline" style="border-color: white; color: white;" onclick="handleCategoryLink('Women')">Shop Women</a>
+        </div>
+      </div>
+      <div class="hero-visuals">
+        <!-- Floating cards -->
+        <div class="hero-img-card hero-card-1 anim-float">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&fit=crop" alt="Suited Model" />
+        </div>
+        <div class="hero-img-card hero-card-2 anim-float" style="animation-delay: -2s;">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&fit=crop" alt="Dress Model" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section container">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Fine Selection</span>
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    
+    <div class="category-grid">
+      <!-- Men -->
+      <div class="category-card" onclick="handleCategoryLink('Men')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=150" alt="Men" />
+        </div>
+        <span class="category-name">Men</span>
+      </div>
+      <!-- Women -->
+      <div class="category-card" onclick="handleCategoryLink('Women')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Women" />
+        </div>
+        <span class="category-name">Women</span>
+      </div>
+      <!-- Kids -->
+      <div class="category-card" onclick="handleCategoryLink('Kids')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=150" alt="Kids" />
+        </div>
+        <span class="category-name">Kids</span>
+      </div>
+      <!-- Sneakers -->
+      <div class="category-card" onclick="handleCategoryLink('Sneakers')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=150" alt="Sneakers" />
+        </div>
+        <span class="category-name">Sneakers</span>
+      </div>
+      <!-- Accessories -->
+      <div class="category-card" onclick="handleCategoryLink('Accessories')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=150" alt="Accessories" />
+        </div>
+        <span class="category-name">Accessories</span>
+      </div>
+      <!-- Ethnic -->
+      <div class="category-card" onclick="handleCategoryLink('Ethnic')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=150" alt="Ethnic" />
+        </div>
+        <span class="category-name">Ethnic</span>
+      </div>
+      <!-- Home Decor -->
+      <div class="category-card" onclick="handleCategoryLink('Home Decor')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=150" alt="Home Decor" />
+        </div>
+        <span class="category-name">Home Decor</span>
+      </div>
+      <!-- Beauty (Falls back to accessories catalog) -->
+      <div class="category-card" onclick="handleCategoryLink('Accessories')">
+        <div class="category-circle">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150" alt="Beauty" />
+        </div>
+        <span class="category-name">Beauty</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Trending Brands Slider -->
+  <section class="infinite-brand-slider">
+    <div class="infinite-brand-track">
+      <!-- Loop Items twice to guarantee seamless slider continuity -->
+      <div class="brand-item"><span class="brand-logo-txt">VALENTINO</span><span class="brand-desc">Haute Couture</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">BURBERRY</span><span class="brand-desc">London Heritage</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">GIVENCHY</span><span class="brand-desc">Paris Luxury</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">BALENCIAGA</span><span class="brand-desc">Street Avant-garde</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">PRADA</span><span class="brand-desc">Milano Classics</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">CHLOÉ</span><span class="brand-desc">Bohemian Grace</span></div>
+      <!-- Double loop -->
+      <div class="brand-item"><span class="brand-logo-txt">VALENTINO</span><span class="brand-desc">Haute Couture</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">BURBERRY</span><span class="brand-desc">London Heritage</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">GIVENCHY</span><span class="brand-desc">Paris Luxury</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">BALENCIAGA</span><span class="brand-desc">Street Avant-garde</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">PRADA</span><span class="brand-desc">Milano Classics</span></div>
+      <div class="brand-item"><span class="brand-logo-txt">CHLOÉ</span><span class="brand-desc">Bohemian Grace</span></div>
+    </div>
+  </section>
+
+  <!-- New Arrivals dynamic catalog -->
+  <section id="catalog-section" class="section container">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Exquisite Arrivals</span>
+      <h2 class="section-title">New In Collection</h2>
+      
+      <!-- Filter controls -->
+      <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; margin-top:2rem;">
+        <button class="filter-tab active" data-category="all" onclick="filterCatalog('all', this)">All</button>
+        <button class="filter-tab" data-category="Men" onclick="filterCatalog('Men', this)">Men</button>
+        <button class="filter-tab" data-category="Women" onclick="filterCatalog('Women', this)">Women</button>
+        <button class="filter-tab" data-category="Sneakers" onclick="filterCatalog('Sneakers', this)">Sneakers</button>
+        <button class="filter-tab" data-category="Accessories" onclick="filterCatalog('Accessories', this)">Accessories</button>
+      </div>
+    </div>
+    
+    <!-- Skeleton loader display container -->
+    <div id="skeleton-grid" class="grid grid-4col" style="display:none;">
+      <!-- Skeletons generated dynamically or static reference -->
+      <div class="glass-panel" style="padding:1.5rem; border-radius:20px; height: 350px; display:flex; flex-direction:column; gap:1rem;">
+        <div class="skeleton skeleton-rect" style="height:220px;"></div>
+        <div class="skeleton skeleton-text" style="width:40%;"></div>
+        <div class="skeleton skeleton-text" style="width:80%;"></div>
+        <div class="skeleton skeleton-text" style="width:30%;"></div>
+      </div>
+      <div class="glass-panel" style="padding:1.5rem; border-radius:20px; height: 350px; display:flex; flex-direction:column; gap:1rem;">
+        <div class="skeleton skeleton-rect" style="height:220px;"></div>
+        <div class="skeleton skeleton-text" style="width:40%;"></div>
+        <div class="skeleton skeleton-text" style="width:80%;"></div>
+        <div class="skeleton skeleton-text" style="width:30%;"></div>
+      </div>
+      <div class="glass-panel" style="padding:1.5rem; border-radius:20px; height: 350px; display:flex; flex-direction:column; gap:1rem;">
+        <div class="skeleton skeleton-rect" style="height:220px;"></div>
+        <div class="skeleton skeleton-text" style="width:40%;"></div>
+        <div class="skeleton skeleton-text" style="width:80%;"></div>
+        <div class="skeleton skeleton-text" style="width:30%;"></div>
+      </div>
+      <div class="glass-panel" style="padding:1.5rem; border-radius:20px; height: 350px; display:flex; flex-direction:column; gap:1rem;">
+        <div class="skeleton skeleton-rect" style="height:220px;"></div>
+        <div class="skeleton skeleton-text" style="width:40%;"></div>
+        <div class="skeleton skeleton-text" style="width:80%;"></div>
+        <div class="skeleton skeleton-text" style="width:30%;"></div>
+      </div>
+    </div>
+    
+    <!-- Real Products Grid -->
+    <div id="new-arrivals-grid" class="grid grid-4col">
+      <!-- Renders dynamically with products.js -->
+    </div>
+  </section>
+
+  <!-- Top Deals Flash Sale -->
+  <section class="deals-section">
+    <div class="deals-grid">
+      <div>
+        <span class="badge badge-accent" style="margin-bottom:1rem;">Flash Deal Event</span>
+        <h2 style="font-size:3rem; line-height:1.1; margin-bottom:1rem; color:white;">AURA Midnight Privilege</h2>
+        <p style="opacity:0.8; font-size:0.95rem;">
+          Secure premium collection pieces at up to 40% discount for the next few hours. Complimentary express carbon-neutral shipping on orders exceeding $300.
+        </p>
+        
+        <!-- Countdown timer -->
+        <div class="timer-container" id="countdown-timer">
+          <div class="timer-block"><span class="timer-val" id="timer-hours">04</span><span class="timer-label">hrs</span></div>
+          <div class="timer-block"><span class="timer-val" id="timer-minutes">59</span><span class="timer-label">min</span></div>
+          <div class="timer-block"><span class="timer-val" id="timer-seconds">59</span><span class="timer-label">sec</span></div>
+        </div>
+      </div>
+      
+      <!-- Deal cards slider -->
+      <div style="position:relative; width:100%; overflow:hidden;">
+        <div style="display:flex; gap:1.5rem; overflow-x:auto; scrollbar-width:none; padding:1rem 0;">
+          <!-- Card 1 -->
+          <div class="glass-panel" style="flex: 0 0 260px; border-radius:var(--border-radius); overflow:hidden; padding: 1rem; color: var(--text-primary);">
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300" style="border-radius:10px; height:180px; width:100%; object-fit:cover;" alt="Deal Item" />
+            <div style="padding-top:0.75rem;">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--accent-color);">PRADA LUX</span>
+              <h4 style="font-family:var(--font-sans); font-size:0.85rem; margin-top:0.25rem;">Calfskin Satchel</h4>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem;">
+                <span style="font-weight:800; font-size:1.1rem;">$850 <span style="font-size:0.75rem; text-decoration:line-through; color:var(--text-muted); font-weight:500;">$1200</span></span>
+                <span class="badge badge-accent">-29%</span>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="glass-panel" style="flex: 0 0 260px; border-radius:var(--border-radius); overflow:hidden; padding: 1rem; color: var(--text-primary);">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=300" style="border-radius:10px; height:180px; width:100%; object-fit:cover;" alt="Deal Item" />
+            <div style="padding-top:0.75rem;">
+              <span style="font-size:0.7rem; font-weight:700; color:var(--accent-color);">BALENCIAGA STREET</span>
+              <h4 style="font-family:var(--font-sans); font-size:0.85rem; margin-top:0.25rem;">Retro Platform Sneaker</h4>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.5rem;">
+                <span style="font-weight:800; font-size:1.1rem;">$320 <span style="font-size:0.75rem; text-decoration:line-through; color:var(--text-muted); font-weight:500;">$400</span></span>
+                <span class="badge badge-accent">-20%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Slider Collections -->
+  <section class="section container" style="position:relative;">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Exquisite Themes</span>
+      <h2 class="section-title">The Premium Collections</h2>
+    </div>
+    
+    <div class="collection-slider-wrapper">
+      <!-- Navigation arrows -->
+      <button class="slider-arrow-btn slider-arrow-left" onclick="slideCollections('left')" aria-label="Slide Left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <button class="slider-arrow-btn slider-arrow-right" onclick="slideCollections('right')" aria-label="Slide Right">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+      
+      <div class="collection-slider-track" id="collection-slider">
+        <!-- Collection 1 -->
+        <div class="collection-slide-card" onclick="handleCategoryLink('Men')">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&fit=crop" alt="Luxury Tailoring" />
+          <div class="collection-slide-overlay">
+            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent-color);">Couture Line</span>
+            <h3 style="font-size:1.4rem; color:white;">Luxury Sartorial Tailoring</h3>
+            <span style="font-size:0.8rem; font-weight:600; opacity:0.8;">Explore Suits & Blazers &rarr;</span>
+          </div>
+        </div>
+        <!-- Collection 2 -->
+        <div class="collection-slide-card" onclick="handleCategoryLink('Sneakers')">
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&fit=crop" alt="Sneaker collection" />
+          <div class="collection-slide-overlay">
+            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent-color);">Limited Release</span>
+            <h3 style="font-size:1.4rem; color:white;">Chunky & Platform Sneaker Pack</h3>
+            <span style="font-size:0.8rem; font-weight:600; opacity:0.8;">Explore Sneakers &rarr;</span>
+          </div>
+        </div>
+        <!-- Collection 3 -->
+        <div class="collection-slide-card" onclick="handleCategoryLink('Ethnic')">
+          <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&fit=crop" alt="Wedding Collection" />
+          <div class="collection-slide-overlay">
+            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent-color);">Wedding Gilded</span>
+            <h3 style="font-size:1.4rem; color:white;">Royal Bridal & Festive Gowns</h3>
+            <span style="font-size:0.8rem; font-weight:600; opacity:0.8;">Explore Wedding &rarr;</span>
+          </div>
+        </div>
+        <!-- Collection 4 -->
+        <div class="collection-slide-card" onclick="handleCategoryLink('Women')">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&fit=crop" alt="Summer Collection" />
+          <div class="collection-slide-overlay">
+            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--accent-color);">Warm Riviera</span>
+            <h3 style="font-size:1.4rem; color:white;">Summer Silk & Linen Sets</h3>
+            <span style="font-size:0.8rem; font-weight:600; opacity:0.8;">Explore Summer &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Magazine Parallax Section -->
+  <section class="section container">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Visual Inspiration</span>
+      <h2 class="section-title">The Fashion Lookbook</h2>
+    </div>
+    
+    <div class="lookbook-grid">
+      <!-- Portrait Block -->
+      <div class="lookbook-portrait">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" alt="Lookbook Cover" />
+        <div style="position:absolute; top:3rem; left:3rem; color:white;">
+          <h3 style="font-size:2.8rem; color:white; line-height:1;">AURA <br/>VOGUE</h3>
+          <span style="letter-spacing:4px; font-size:0.75rem; font-weight:700; text-transform:uppercase; display:block; margin-top:1rem;">Issue No. 12</span>
+        </div>
+      </div>
+      
+      <!-- Collages -->
+      <div class="lookbook-collage">
+        <div class="lookbook-row">
+          <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400" alt="Tailored Look" />
+            <div class="lookbook-caption">
+              <h4 style="color:white; font-family:var(--font-sans); font-size:0.9rem; font-weight:700; text-transform:uppercase;">The Obsidian Blazer</h4>
+              <p style="font-size:0.75rem; opacity:0.8;">Designed in Milan</p>
+            </div>
+          </div>
+          <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400" alt="Casual Look" />
+            <div class="lookbook-caption">
+              <h4 style="color:white; font-family:var(--font-sans); font-size:0.9rem; font-weight:700; text-transform:uppercase;">Sunset Cotton Plissé</h4>
+              <p style="font-size:0.75rem; opacity:0.8;">Chic Summer Breeze</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="lookbook-row rev">
+          <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400" alt="Sneaker Style" />
+            <div class="lookbook-caption">
+              <h4 style="color:white; font-family:var(--font-sans); font-size:0.9rem; font-weight:700; text-transform:uppercase;">Balenciaga Streetwear</h4>
+              <p style="font-size:0.75rem; opacity:0.8;">Urban Retro Culture</p>
+            </div>
+          </div>
+          <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400" alt="Accessories look" />
+            <div class="lookbook-caption">
+              <h4 style="color:white; font-family:var(--font-sans); font-size:0.9rem; font-weight:700; text-transform:uppercase;">Signature Accessories</h4>
+              <p style="font-size:0.75rem; opacity:0.8;">Minimal Aesthetics</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section class="section container">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Real Words</span>
+      <h2 class="section-title">The Client Circle</h2>
+    </div>
+    
+    <div class="review-slider">
+      <!-- Review 1 -->
+      <div class="review-card glass-panel">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=100" alt="Avatar" />
+        <div style="color: #ffb800; font-size:1.1rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p style="font-style:italic; font-size:0.9rem; color:var(--text-secondary);">
+          "The Wool Blazer fits absolutely like a dream. The tailored lines are sharp, fabric feels extremely premium, and the delivery arrived inside a gorgeous velvet box."
+        </p>
+        <div>
+          <h4 style="font-family:var(--font-sans); font-weight:700; font-size:0.95rem;">Marcus Vance</h4>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Verified Buyer</span>
+        </div>
+      </div>
+      
+      <!-- Review 2 -->
+      <div class="review-card glass-panel">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Avatar" />
+        <div style="color: #ffb800; font-size:1.1rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p style="font-style:italic; font-size:0.9rem; color:var(--text-secondary);">
+          "The Silk Plissé dress is a showstopper. I wore it for a gala event and received countless compliments. The fabric has an elegant premium sheen."
+        </p>
+        <div>
+          <h4 style="font-family:var(--font-sans); font-weight:700; font-size:0.95rem;">Helena Rostova</h4>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Verified Buyer</span>
+        </div>
+      </div>
+      
+      <!-- Review 3 -->
+      <div class="review-card glass-panel">
+        <img class="review-avatar" src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=100" alt="Avatar" />
+        <div style="color: #ffb800; font-size:1.1rem;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p style="font-style:italic; font-size:0.9rem; color:var(--text-secondary);">
+          "Very impressed by the Balenciaga platforms. Incredibly comfortable arch support, plus the design gives you that distinct premium look."
+        </p>
+        <div>
+          <h4 style="font-family:var(--font-sans); font-weight:700; font-size:0.95rem;">Lucas Sterling</h4>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Verified Buyer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="section container">
+    <div class="newsletter-card glass-panel">
+      <div style="position:absolute; top:-30%; right:-10%; width:300px; height:300px; background:radial-gradient(circle, rgba(255, 63, 108, 0.08) 0%, transparent 70%); pointer-events:none;"></div>
+      <span class="badge badge-new">Private Club</span>
+      <h2 style="font-size:2.8rem; line-height:1.2; text-align:center;">Join the AURA Circle</h2>
+      <p style="max-width:500px; color:var(--text-secondary); font-size:0.95rem; text-align:center;">
+        Subscribe to receive early invitations to new designer arrivals, private flash events, and exclusive seasonal lookbooks.
+      </p>
+      
+      <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+        <input type="email" id="newsletter-email" class="newsletter-input" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-primary newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">AURA</div>
+        <p style="opacity:0.7; font-size:0.9rem;">
+          Defining modern luxury style since 2026. Handcrafted designer clothing, footwear, and curated lifestyle accessories.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press Relations</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Help & Support</h4>
+        <ul>
+          <li><a href="#">Delivery Information</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Client Services</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Client Policies</h4>
+        <ul>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Charter</a></li>
+          <li><a href="#">Cookie Options</a></li>
+          <li><a href="#">Accessibility Statement</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Download App</h4>
+        <p style="opacity:0.7; font-size:0.85rem; margin-bottom:1rem;">Access private pre-sales and personalized styling on iOS and Android.</p>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <a href="#" style="background:rgba(255,255,255,0.06); padding:0.6rem 1rem; border-radius:8px; display:flex; align-items:center; gap:0.5rem; border:1px solid rgba(255,255,255,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71,19.5C17.88,20.74,17,21.95,15.66,22c-1.34,0-1.77-.82-3.3-0.82s-2,.8-3.3,0.82C7.75,22,6.79,20.69,6,19.5,4.33,17,3.06,12.44,4.8,9.45c0.86-1.48,2.39-2.42,4-2.45,1.25,0,2.44.87,3.21,0.87s2.12-1,3.61-0.85a5.41,5.41,0,0,1,4.24,2.3A5.28,5.28,0,0,0,17.43,14,5.43,5.43,0,0,0,20.62,19C19.94,20,19.26,18.66,18.71,19.5M15.9,4.88a5.27,5.27,0,0,0,1.21-3.66,5.32,5.32,0,0,0-3.48,1.78,5.12,5.12,0,0,0-1.28,3.58A4.89,4.89,0,0,0,15.9,4.88Z"/></svg>
+            <div style="text-align:left; line-height:1.1;"><span style="font-size:0.6rem; opacity:0.6; display:block;">Download on</span><span style="font-size:0.8rem; font-weight:700; color:white;">App Store</span></div>
+          </a>
+          <a href="#" style="background:rgba(255,255,255,0.06); padding:0.6rem 1rem; border-radius:8px; display:flex; align-items:center; gap:0.5rem; border:1px solid rgba(255,255,255,0.08);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3,5.27V18.73L16.55,12L3,5.27M17.87,11.33L19.46,12L17.87,12.67L14.73,11.1L12.44,12L14.73,12.9L17.87,14.47L19.46,15.27C20.31,14.82 21,13.5 21,12C21,10.5 20.31,9.18 19.46,8.73L17.87,9.53L14.73,11.1L12.44,12L14.73,12.9L17.87,14.47M3,3C2.45,3 2,3.45 2,4V20C2,20.55 2.45,21 3,21L12,12L3,3Z"/></svg>
+            <div style="text-align:left; line-height:1.1;"><span style="font-size:0.6rem; opacity:0.6; display:block;">Get it on</span><span style="font-size:0.8rem; font-weight:700; color:white;">Google Play</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container" style="border-top:1px solid rgba(255,255,255,0.08); padding-top:2rem; text-align:center; font-size:0.8rem; opacity:0.5;">
+      &copy; 2026 AURA Fashion House. All Rights Reserved. Created by Antigravity Design.
+    </div>
+  </footer>
+
+  <!-- Floating Utilities -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <!-- Page Specific Initialization Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Check query parameter search
+      const urlParams = new URLSearchParams(window.location.search);
+      const searchParam = urlParams.get("search");
+      
+      // Load and render mock catalog
+      renderProductsGrid(PRODUCTS);
+      
+      if (searchParam) {
+        handleLiveFilterSearch(searchParam);
+      }
+      
+      // Timer setup
+      initCountdownTimer();
+    });
+
+    // Renders the arrivals products list
+    function renderProductsGrid(productsList) {
+      const grid = document.getElementById("new-arrivals-grid");
+      if (!grid) return;
+      
+      if (productsList.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 0; font-size: 1.1rem; color: var(--text-secondary);">
+            No luxury items match this filter category.
+          </div>
+        `;
+        return;
+      }
+      
+      grid.innerHTML = productsList.map(p => {
+        const hasDiscount = p.discount > 0;
+        return `
+          <div class="product-card" data-category="${p.category}">
+            <div class="product-card-image-wrapper">
+              <div class="card-actions-top">
+                <span class="badge ${p.tags[0] === 'New' ? 'badge-new' : 'badge-accent'}">${p.tags[0] || p.category}</span>
+                <button class="wishlist-btn" data-id="${p.id}" aria-label="Add to wishlist">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+              </div>
+              <img src="${p.primaryImage}" class="product-card-image primary-image" alt="${p.title}" />
+              <img src="${p.hoverImage}" class="product-card-image hover-image" alt="${p.title}" />
+              
+              <div class="card-actions-hover">
+                <button class="btn btn-primary card-action-trigger" onclick="addCardToCart(this, '${p.id}')">Add To Cart</button>
+                <button class="btn btn-secondary card-action-trigger quickview-trigger" data-id="${p.id}">Quick View</button>
+              </div>
+            </div>
+            <div class="product-card-details" onclick="window.location.href='./product.html?id=${p.id}'" style="cursor:pointer;">
+              <span class="product-brand">${p.brand}</span>
+              <h3 class="product-title">${p.title}</h3>
+              <div class="product-rating">
+                <span>&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                <span class="product-rating-count">(${p.ratingCount})</span>
+              </div>
+              <div class="product-price-wrapper">
+                <span class="product-price">$${p.price}</span>
+                ${hasDiscount ? `<span class="product-original-price">$${p.originalPrice}</span>` : ""}
+                ${hasDiscount ? `<span class="product-discount">${p.discount}% OFF</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      
+      // Sync hearts immediately
+      if (typeof syncHeartIcons === 'function') syncHeartIcons();
+    }
+
+    // Handles category clicks
+    function filterCatalog(category, tabBtn) {
+      // Toggle active states
+      const tabs = document.querySelectorAll(".filter-tab");
+      tabs.forEach(t => t.classList.remove("active"));
+      tabBtn.classList.add("active");
+      
+      // Skeletons shimmer transition demo
+      const grid = document.getElementById("new-arrivals-grid");
+      const skeletons = document.getElementById("skeleton-grid");
+      grid.style.display = "none";
+      skeletons.style.display = "grid";
+      
+      setTimeout(() => {
+        skeletons.style.display = "none";
+        grid.style.display = "grid";
+        
+        const filtered = category === "all" ? PRODUCTS : getProductsByCategory(category);
+        renderProductsGrid(filtered);
+      }, 500);
+    }
+    
+    // Redirect category click in header
+    function handleCategoryLink(categoryName) {
+      const tabBtn = document.querySelector(`.filter-tab[data-category="${categoryName}"]`);
+      const grid = document.getElementById("catalog-section");
+      
+      if (grid) {
+        grid.scrollIntoView({ behavior: "smooth" });
+        if (tabBtn) {
+          filterCatalog(categoryName, tabBtn);
+        } else {
+          // All category
+          const allTab = document.querySelector('.filter-tab[data-category="all"]');
+          filterCatalog('all', allTab);
+        }
+      }
+    }
+
+    function handleLiveFilterSearch(term) {
+      const match = PRODUCTS.filter(p => 
+        p.title.toLowerCase().includes(term.toLowerCase()) || 
+        p.brand.toLowerCase().includes(term.toLowerCase()) ||
+        p.category.toLowerCase().includes(term.toLowerCase())
+      );
+      renderProductsGrid(match);
+      const tabAll = document.querySelector('.filter-tab[data-category="all"]');
+      if (tabAll) {
+        document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+        tabAll.classList.add("active");
+      }
+    }
+
+    function addCardToCart(btn, productId) {
+      const card = btn.closest(".product-card");
+      addToCart(productId);
+      animateFlyToCart(card);
+    }
+
+    // Collection slider horizontal move
+    function slideCollections(direction) {
+      const track = document.getElementById("collection-slider");
+      if (!track) return;
+      
+      const scrollAmt = 340; // width of card + gaps
+      if (direction === "left") {
+        track.scrollBy({ left: -scrollAmt, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: scrollAmt, behavior: "smooth" });
+      }
+    }
+
+    // Deals countdown timer
+    function initCountdownTimer() {
+      const hoursEl = document.getElementById("timer-hours");
+      const minsEl = document.getElementById("timer-minutes");
+      const secsEl = document.getElementById("timer-seconds");
+      
+      let totalSeconds = 5 * 60 * 60 - 1; // 5 hours
+      
+      const timerInterval = setInterval(() => {
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          return;
+        }
+        
+        totalSeconds--;
+        
+        const hrs = Math.floor(totalSeconds / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+        
+        hoursEl.textContent = String(hrs).padStart(2, "0");
+        minsEl.textContent = String(mins).padStart(2, "0");
+        secsEl.textContent = String(secs).padStart(2, "0");
+      }, 1000);
+    }
+
+    // Newsletter simulation
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("newsletter-email").value;
+      showToast(`Subscription successful! Check ${email} for access key.`);
+      document.getElementById("newsletter-email").value = "";
+    }
+  </script>
+</body>
+</html>

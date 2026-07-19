@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Client Login</title>
+  <meta name="description" content="Securely login to your private AURA luxury style account to access orders, addresses, coupons, and client rewards.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    .auth-bg {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-gradient);
+      padding: 2rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .auth-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 63, 108, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--border-radius-lg);
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 10;
+      color: white;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #aaaaaa;
+    }
+    
+    .auth-input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--border-radius-sm);
+      color: white;
+      font-size: 0.9rem;
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .auth-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent-color);
+      box-shadow: 0 0 15px rgba(255, 63, 108, 0.2);
+    }
+    
+    .toggle-pass-btn {
+      position: absolute;
+      right: 1.2rem;
+      top: 2.1rem;
+      color: #aaaaaa;
+      cursor: pointer;
+    }
+    
+    .toggle-pass-btn:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-bg">
+    <div class="auth-glow" style="top:-10%; left:-10%;"></div>
+    <div class="auth-glow" style="bottom:-10%; right:-10%;"></div>
+    
+    <!-- Login form card -->
+    <div class="auth-card glass-panel" id="login-panel">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <a href="./index.html" style="font-family: var(--font-serif); font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; color: white;">AURA</a>
+        <h2 style="font-size: 1.2rem; font-family: var(--font-sans); color: #cccccc; margin-top: 0.5rem;">Client Login</h2>
+      </div>
+      
+      <!-- Demo login indicator info -->
+      <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); padding:0.75rem 1rem; border-radius:10px; font-size:0.75rem; color:#cccccc; margin-bottom:1.5rem; line-height:1.4;">
+        <strong>Demo Login:</strong> user@aurafashion.com <br/>
+        <strong>Passkey:</strong> password123
+      </div>
+      
+      <form onsubmit="handleLoginSubmit(event)">
+        <div class="form-group">
+          <label for="login-email">Client Email Address</label>
+          <input type="email" id="login-email" class="auth-input" required placeholder="name@domain.com" />
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">Security Password</label>
+          <input type="password" id="login-password" class="auth-input" required placeholder="••••••••" />
+          <span class="toggle-pass-btn" onclick="togglePassVisibility('login-password')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </span>
+        </div>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; font-size:0.8rem;">
+          <label style="display:flex; align-items:center; gap:0.5rem; color:#cccccc; cursor:pointer;">
+            <input type="checkbox" style="accent-color: var(--accent-color);"> Remember Profile
+          </label>
+          <a href="#" style="color:var(--accent-color); font-weight:600;" onclick="switchToForgotPanel()">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-press" style="width: 100%; padding: 1rem; margin-bottom: 1.5rem;">Authenticate</button>
+      </form>
+      
+      <div style="text-align:center; font-size:0.85rem; color:#cccccc;">
+        Don't have an AURA Account? <a href="./signup.html" style="color:var(--accent-color); font-weight:700;">Register Here</a>
+      </div>
+    </div>
+    
+    <!-- Forgot password recovery card -->
+    <div class="auth-card glass-panel" id="forgot-panel" style="display:none;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 1.6rem; color: white;">Password Recovery</h2>
+        <p style="font-size:0.8rem; color:#cccccc; margin-top:0.5rem;">Enter your verified client email and we will send you a temporary OTP recovery code.</p>
+      </div>
+      
+      <form onsubmit="handleForgotSubmit(event)">
+        <div class="form-group">
+          <label for="forgot-email">Client Email Address</label>
+          <input type="email" id="forgot-email" class="auth-input" required placeholder="name@domain.com" />
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-press" style="width: 100%; padding: 1rem; margin-bottom: 1.5rem;">Send recovery OTP</button>
+      </form>
+      
+      <div style="text-align:center; font-size:0.85rem; color:#cccccc;">
+        <a href="#" style="color:#ffffff; font-weight:700;" onclick="switchToLoginPanel()">&larr; Return to Login</a>
+      </div>
+    </div>
+    
+    <!-- OTP Verify card -->
+    <div class="auth-card glass-panel" id="otp-panel" style="display:none;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 1.6rem; color: white;">Identity Verification</h2>
+        <p style="font-size:0.8rem; color:#cccccc; margin-top:0.5rem;" id="otp-sub-lbl">Please enter the 4-digit code sent to your email.</p>
+      </div>
+      
+      <!-- OTP input digits -->
+      <div style="display:flex; justify-content:center; gap:0.75rem; margin-bottom:2rem;">
+        <input type="text" maxlength="1" class="auth-input otp-digit" style="width:50px; text-align:center; font-size:1.5rem; font-weight:800;" onkeyup="focusNextDigit(this, event, 1)" />
+        <input type="text" maxlength="1" class="auth-input otp-digit" style="width:50px; text-align:center; font-size:1.5rem; font-weight:800;" onkeyup="focusNextDigit(this, event, 2)" />
+        <input type="text" maxlength="1" class="auth-input otp-digit" style="width:50px; text-align:center; font-size:1.5rem; font-weight:800;" onkeyup="focusNextDigit(this, event, 3)" />
+        <input type="text" maxlength="1" class="auth-input otp-digit" style="width:50px; text-align:center; font-size:1.5rem; font-weight:800;" onkeyup="focusNextDigit(this, event, 4)" />
+      </div>
+      
+      <button class="btn btn-primary btn-press" style="width: 100%; padding: 1rem; margin-bottom: 1.5rem;" onclick="handleOTPVerify()">Verify Passcode</button>
+      
+      <div style="text-align:center; font-size:0.85rem; color:#cccccc;">
+        Didn't receive passcode? <a href="#" style="color:var(--accent-color); font-weight:700;" onclick="showToast('OTP resent!')">Resend Code</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <script>
+    let activePendingEmail = "";
+    let isResettingPassword = false;
+
+    function togglePassVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+      } else {
+        input.type = "password";
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const pass = document.getElementById("login-password").value;
+      
+      handleLogin(email, pass);
+    }
+
+    function switchToForgotPanel() {
+      document.getElementById("login-panel").style.display = "none";
+      document.getElementById("forgot-panel").style.display = "block";
+    }
+
+    function switchToLoginPanel() {
+      document.getElementById("forgot-panel").style.display = "none";
+      document.getElementById("login-panel").style.display = "block";
+    }
+
+    function handleForgotSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("forgot-email").value;
+      
+      activePendingEmail = email;
+      isResettingPassword = true;
+      
+      const res = handleForgotPassword(email);
+      
+      document.getElementById("forgot-panel").style.display = "none";
+      document.getElementById("otp-panel").style.display = "block";
+      document.getElementById("otp-sub-lbl").textContent = `Recovery passcode sent to ${email}. Enter code to reset password.`;
+    }
+
+    // Move to next field automatically on typing digit
+    function focusNextDigit(current, event, index) {
+      const digits = document.querySelectorAll(".otp-digit");
+      if (current.value.length === 1 && index < 4) {
+        digits[index].focus();
+      } else if (event.key === "Backspace" && index > 1) {
+        digits[index - 2].focus();
+      }
+    }
+
+    function handleOTPVerify() {
+      const digits = document.querySelectorAll(".otp-digit");
+      const code = Array.from(digits).map(d => d.value).join("");
+      
+      if (code.length < 4) {
+        showToast("Please enter the full 4-digit code", "warning");
+        return;
+      }
+      
+      if (isResettingPassword) {
+        if (code === "1234") {
+          showToast("Passcode verified! Temporary password 'reset123' set.");
+          setTimeout(() => {
+            window.location.href = "./login.html";
+          }, 1500);
+        } else {
+          showToast("Invalid code. Try 1234", "error");
+        }
+      } else {
+        // Standard signup verification
+        verifyOTP(activePendingEmail, code);
+      }
+    }
+  </script>
+</body>
+</html>

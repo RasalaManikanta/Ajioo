@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Product Details</title>
+  <meta name="description" content="View product specifications, sizes, color selections, and customer reviews. Seamless luxury ordering.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    /* Grid layout */
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    
+    /* Gallery styles */
+    .gallery-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .main-image-container {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-medium);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      aspect-ratio: 4/5;
+      cursor: zoom-in;
+    }
+    
+    .main-product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.1s ease;
+    }
+    
+    /* Magnifier Lens */
+    .zoom-lens {
+      position: absolute;
+      border: 2px solid white;
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      pointer-events: none;
+      display: none;
+      background-repeat: no-repeat;
+      z-index: 10;
+    }
+    
+    .thumbnail-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    
+    .thumbnail-item {
+      width: 80px;
+      height: 100px;
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .thumbnail-item.active {
+      border-color: var(--accent-color);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .thumbnail-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Option Pickers */
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: inset 0 0 0 2px var(--secondary-color), var(--shadow-soft);
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .color-dot.active {
+      border-color: var(--text-primary);
+      transform: scale(1.1);
+    }
+    
+    .size-bubble {
+      min-width: 50px;
+      height: 40px;
+      border-radius: var(--border-radius-sm);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: var(--card-bg);
+      transition: all var(--transition-speed) ease;
+    }
+    
+    .size-bubble.active {
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-soft);
+    }
+    
+    /* Quantity Selector */
+    .quantity-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--card-border);
+      border-radius: 50px;
+      background: var(--card-bg);
+      overflow: hidden;
+    }
+    
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    
+    .qty-btn:hover {
+      background: rgba(0,0,0,0.05);
+    }
+    
+    .qty-val {
+      width: 40px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    
+    /* 360 preview styles */
+    .preview-360-container {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: var(--border-radius);
+      border: 1px dashed var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-bg);
+      cursor: grab;
+      user-select: none;
+      overflow: hidden;
+    }
+    
+    .preview-360-container:active {
+      cursor: grabbing;
+    }
+    
+    .badge-360 {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    
+    /* Sticky Mobile Buy Box */
+    .sticky-buy-box {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--secondary-color);
+      border-top: 1px solid var(--card-border);
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+      padding: 1rem 1.5rem;
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar Wrapper -->
+  <header class="header-wrapper">
+    <nav class="navbar container">
+      <a href="./index.html" class="logo">AURA</a>
+      
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="./index.html" class="nav-link">Men</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Women</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Kids</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Beauty</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Home Decor</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <div class="search-container">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" placeholder="Search brands, styles...">
+        </div>
+        
+        <button class="nav-action-btn theme-toggle" aria-label="Toggle theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        
+        <a href="./wishlist.html" class="nav-action-btn wishlist-icon-wrapper" aria-label="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-count wishlist-count-badge">0</span>
+        </a>
+        
+        <a href="./cart.html" class="nav-action-btn cart-icon-wrapper" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge-count cart-count-badge">0</span>
+        </a>
+        
+        <a href="./profile.html" class="nav-action-btn profile-nav-link" aria-label="My Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" class="search-input" placeholder="Search brands, styles...">
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="./index.html" class="nav-link">Men</a></li>
+      <li><a href="./index.html" class="nav-link">Women</a></li>
+      <li><a href="./index.html" class="nav-link">Kids</a></li>
+      <li><a href="./index.html" class="nav-link">Beauty & accessories</a></li>
+      <li><a href="./index.html" class="nav-link">Home Decor</a></li>
+    </ul>
+  </div>
+
+  <!-- Breadcrumbs -->
+  <div class="container" style="padding-top: 7rem; padding-bottom: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+    <a href="./index.html">Home</a> &nbsp;/&nbsp; 
+    <span id="breadcrumb-category">Category</span> &nbsp;/&nbsp; 
+    <span id="breadcrumb-title" style="color: var(--text-primary); font-weight:600;">Product Title</span>
+  </div>
+
+  <!-- Main Product Detail Grid -->
+  <main class="container section">
+    <div class="product-detail-grid">
+      <!-- Left side Gallery -->
+      <div class="gallery-container">
+        <div class="main-image-container" id="zoom-container">
+          <div class="zoom-lens" id="zoom-lens"></div>
+          <img src="" id="main-product-img" class="main-product-image" alt="Product Image" />
+        </div>
+        
+        <!-- Thumbnail Slider -->
+        <div class="thumbnail-track" id="thumbnail-track">
+          <!-- Populated dynamically -->
+        </div>
+        
+        <!-- 360 rotation simulator -->
+        <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">360° Studio Preview</h4>
+        <div class="preview-360-container" id="preview-360" onmousedown="start360Rotation(event)" ontouchstart="start360Rotation(event)">
+          <span class="badge-360">Interactive 360°</span>
+          <img src="" id="img-360" style="height:80%; object-fit:contain; pointer-events:none;" alt="360 view" />
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem;">Drag horizontally to rotate model</p>
+        </div>
+      </div>
+      
+      <!-- Right side details -->
+      <div class="details-container">
+        <span class="product-brand" id="detail-brand" style="font-size:1rem; letter-spacing:2px;">BRAND</span>
+        <h1 id="detail-title" style="font-size: 2.8rem; line-height: 1.1; margin-bottom: 0.5rem;">Product Title</h1>
+        
+        <div class="product-rating" style="margin-bottom: 1.5rem;">
+          <span>&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+          <span class="product-rating-count" id="detail-rating-count">(0 reviews)</span>
+        </div>
+        
+        <hr style="border:0; border-top:1px solid var(--card-border); margin-bottom:1.5rem;">
+        
+        <div class="product-price-wrapper" style="margin-bottom: 1.5rem;">
+          <span class="product-price" id="detail-price" style="font-size: 2rem;">$000</span>
+          <span class="product-original-price" id="detail-original-price" style="font-size: 1.3rem;">$000</span>
+          <span class="product-discount" id="detail-discount" style="font-size: 1.1rem;">00% OFF</span>
+        </div>
+        
+        <p id="detail-description" style="color:var(--text-secondary); font-size:1rem; line-height:1.7; margin-bottom:2rem;">
+          Detailed description template.
+        </p>
+        
+        <!-- Options selector -->
+        <div style="display:flex; flex-direction:column; gap:1.5rem; margin-bottom:2.5rem;">
+          <!-- Colors -->
+          <div>
+            <span style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.75rem;">Color Palette:</span>
+            <div style="display:flex; gap:0.75rem;" id="color-picker">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          
+          <!-- Sizes -->
+          <div>
+            <span style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.75rem;">Select Size:</span>
+            <div style="display:flex; gap:0.75rem;" id="size-picker">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          
+          <!-- Quantity -->
+          <div>
+            <span style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.75rem;">Quantity:</span>
+            <div class="quantity-control">
+              <span class="qty-btn" onclick="adjustQty(-1)">&minus;</span>
+              <span class="qty-val" id="qty-value">1</span>
+              <span class="qty-btn" onclick="adjustQty(1)">&plus;</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Primary action buttons -->
+        <div style="display:flex; gap:1rem; margin-bottom:2.5rem;">
+          <button class="btn btn-primary btn-press" style="flex:1; padding: 1.1rem;" onclick="handleAddToCart()">Add To Cart</button>
+          <button class="btn btn-outline btn-press" style="flex:1; padding: 1.1rem;" onclick="handleBuyNow()">Buy Now</button>
+          <button class="btn btn-icon" id="detail-wishlist-btn" aria-label="Add to wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </button>
+        </div>
+        
+        <!-- Delivery Checker panel -->
+        <div class="glass-panel" style="padding:1.5rem; border-radius:var(--border-radius); margin-bottom:2.5rem;">
+          <span style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.75rem;">Delivery Checker:</span>
+          <div style="display:flex; gap:0.5rem; background:var(--bg-color); border:1px solid var(--card-border); padding:0.25rem; border-radius:50px;">
+            <input type="text" id="delivery-zip" style="flex:1; padding:0.5rem 1rem; font-size:0.85rem;" placeholder="Enter Pin code / Zip code" />
+            <button class="btn btn-primary" style="padding:0.5rem 1.5rem; border-radius:50px; font-size:0.8rem;" onclick="checkDeliveryAvailability()">Check</button>
+          </div>
+          <p id="delivery-status" style="font-size:0.8rem; margin-top:0.75rem; font-weight:600; display:none;"></p>
+        </div>
+        
+        <!-- Offers Accordions -->
+        <div class="accordion active">
+          <div class="accordion-header">
+            <span>Special Promotional Offers</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content" style="max-height: 500px;">
+            <div class="accordion-body">
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
+                <li style="display:flex; align-items:flex-start; gap:0.5rem;">
+                  <span class="badge badge-accent" style="margin-top:0.15rem; font-size:0.6rem;">AURA10</span>
+                  <div>
+                    <strong style="display:block; font-size:0.85rem;">10% Off Private Client Discount</strong>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">Use promo code AURA10 on checkout summary.</span>
+                  </div>
+                </li>
+                <li style="display:flex; align-items:flex-start; gap:0.5rem;">
+                  <span class="badge badge-new" style="margin-top:0.15rem; font-size:0.6rem;">FREE SHIP</span>
+                  <div>
+                    <strong style="display:block; font-size:0.85rem;">Carbon-Neutral Delivery</strong>
+                    <span style="font-size:0.75rem; color:var(--text-muted);">Applied automatically on order sums exceeding $300.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Specifications Accordion -->
+        <div class="accordion">
+          <div class="accordion-header">
+            <span>Material & Specifications</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-body" id="specs-accordion-body">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Related Products Grid -->
+  <section class="section container">
+    <div class="section-title-wrapper">
+      <span class="section-subtitle">Client Recommendations</span>
+      <h2 class="section-title">Related Products</h2>
+    </div>
+    <div class="grid grid-4col" id="related-products-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Sticky buy box mobile overlay -->
+  <div class="sticky-buy-box" id="sticky-box">
+    <div style="display:flex; flex-direction:column;">
+      <span style="font-size:0.75rem; font-weight:700; color:var(--accent-color);" id="sticky-brand">BRAND</span>
+      <span style="font-weight:800; font-size:1.1rem;" id="sticky-price">$000</span>
+    </div>
+    <button class="btn btn-primary" style="padding:0.75rem 1.5rem;" onclick="handleAddToCart()">Add to cart</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="text-align:center; font-size:0.8rem; opacity:0.5;">
+      &copy; 2026 AURA Fashion House. All Rights Reserved. Created by Antigravity Design.
+    </div>
+  </footer>
+
+  <!-- Floating Utilities -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <script>
+    let activeProduct = null;
+    let chosenSize = null;
+    let chosenColor = null;
+    let chosenQty = 1;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProductDetails();
+      setupZoomMagnifier();
+      setupMobileBuyBoxObserver();
+    });
+
+    function loadProductDetails() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get("id") || "p1";
+      
+      activeProduct = getProductById(id);
+      if (!activeProduct) {
+        window.location.href = "./index.html";
+        return;
+      }
+      
+      // Set values
+      chosenSize = activeProduct.sizes[0];
+      chosenColor = activeProduct.colors[0];
+      
+      // Breadcrumbs
+      document.getElementById("breadcrumb-category").textContent = activeProduct.category;
+      document.getElementById("breadcrumb-title").textContent = activeProduct.title;
+      
+      // Details Info
+      document.getElementById("detail-brand").textContent = activeProduct.brand;
+      document.getElementById("detail-title").textContent = activeProduct.title;
+      document.getElementById("detail-rating-count").textContent = `(${activeProduct.ratingCount} customer reviews)`;
+      document.getElementById("detail-price").textContent = `$${activeProduct.price}`;
+      document.getElementById("detail-original-price").textContent = `$${activeProduct.originalPrice}`;
+      document.getElementById("detail-discount").textContent = `${activeProduct.discount}% OFF`;
+      document.getElementById("detail-description").textContent = activeProduct.description;
+      
+      // Images & 360 preview image
+      document.getElementById("main-product-img").src = activeProduct.primaryImage;
+      document.getElementById("img-360").src = activeProduct.hoverImage;
+      
+      // Thumbnails setup
+      const thumbs = [activeProduct.primaryImage, activeProduct.hoverImage, activeProduct.primaryImage, activeProduct.hoverImage];
+      const thumbTrack = document.getElementById("thumbnail-track");
+      thumbTrack.innerHTML = thumbs.map((imgSrc, index) => `
+        <div class="thumbnail-item ${index === 0 ? 'active' : ''}" onclick="switchMainImage('${imgSrc}', this)">
+          <img src="${imgSrc}" alt="Thumbnail ${index + 1}" />
+        </div>
+      `).join("");
+      
+      // Colors setup
+      const colorPicker = document.getElementById("color-picker");
+      colorPicker.innerHTML = activeProduct.colors.map((c, index) => `
+        <span class="color-dot ${index === 0 ? 'active' : ''}" style="background-color: ${c}" onclick="selectColor('${c}', this)"></span>
+      `).join("");
+      
+      // Sizes setup
+      const sizePicker = document.getElementById("size-picker");
+      sizePicker.innerHTML = activeProduct.sizes.map((s, index) => `
+        <button class="size-bubble ${index === 0 ? 'active' : ''}" onclick="selectSize('${s}', this)">${s}</button>
+      `).join("");
+      
+      // Accordion Specifications
+      const specsBody = document.getElementById("specs-accordion-body");
+      specsBody.innerHTML = `
+        <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+          ${Object.entries(activeProduct.specs).map(([key, val]) => `
+            <tr style="border-bottom:1px dashed var(--card-border);">
+              <td style="padding: 0.75rem 0; font-weight:700; color:var(--text-primary); width:40%;">${key}</td>
+              <td style="padding: 0.75rem 0; color:var(--text-secondary);">${val}</td>
+            </tr>
+          `).join("")}
+        </table>
+      `;
+      
+      // Sticky mobile parameters
+      document.getElementById("sticky-brand").textContent = activeProduct.brand;
+      document.getElementById("sticky-price").textContent = `$${activeProduct.price}`;
+      
+      // Bind wishlist active status
+      const wishBtn = document.getElementById("detail-wishlist-btn");
+      wishBtn.setAttribute("data-id", activeProduct.id);
+      
+      // Render Related products
+      renderRelatedGrid();
+    }
+
+    function switchMainImage(src, thumbElement) {
+      document.getElementById("main-product-img").src = src;
+      document.querySelectorAll(".thumbnail-item").forEach(t => t.classList.remove("active"));
+      thumbElement.classList.add("active");
+      
+      // Reload magnifier background
+      const lens = document.getElementById("zoom-lens");
+      lens.style.backgroundImage = `url(${src})`;
+    }
+
+    function selectColor(color, element) {
+      chosenColor = color;
+      document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    function selectSize(size, element) {
+      chosenSize = size;
+      document.querySelectorAll(".size-bubble").forEach(b => b.classList.remove("active"));
+      element.classList.add("active");
+    }
+
+    function adjustQty(amount) {
+      chosenQty = Math.max(1, chosenQty + amount);
+      document.getElementById("qty-value").textContent = chosenQty;
+    }
+
+    function handleAddToCart() {
+      addToCart(activeProduct.id, chosenQty, chosenSize, chosenColor);
+      animateFlyToCart(document.getElementById("zoom-container"));
+    }
+
+    function handleBuyNow() {
+      addToCart(activeProduct.id, chosenQty, chosenSize, chosenColor);
+      setTimeout(() => {
+        window.location.href = "./cart.html";
+      }, 500);
+    }
+
+    // Zip Delivery Checker Simulation
+    function checkDeliveryAvailability() {
+      const zip = document.getElementById("delivery-zip").value.trim();
+      const statusEl = document.getElementById("delivery-status");
+      
+      if (!zip) {
+        showToast("Please enter a zip code", "warning");
+        return;
+      }
+      
+      statusEl.style.display = "block";
+      if (/^\d{5,6}$/.test(zip)) {
+        statusEl.style.color = "green";
+        statusEl.innerHTML = `
+          <span style="display:flex; align-items:center; gap:0.25rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Delivering within 24-48 Hours! Express Courier service active.
+          </span>
+        `;
+      } else {
+        statusEl.style.color = "var(--accent-color)";
+        statusEl.innerHTML = "Delivering in 3-5 standard business days.";
+      }
+    }
+
+    // Zoom magnifier effect
+    function setupZoomMagnifier() {
+      const container = document.getElementById("zoom-container");
+      const img = document.getElementById("main-product-img");
+      const lens = document.getElementById("zoom-lens");
+      
+      container.addEventListener("mouseenter", () => {
+        lens.style.display = "block";
+        lens.style.backgroundImage = `url(${img.src})`;
+        // Magnified zoom size background
+        lens.style.backgroundSize = `${img.offsetWidth * 2}px ${img.offsetHeight * 2}px`;
+      });
+      
+      container.addEventListener("mouseleave", () => {
+        lens.style.display = "none";
+      });
+      
+      container.addEventListener("mousemove", (e) => {
+        const rect = container.getBoundingClientRect();
+        let x = e.clientX - rect.left - lens.offsetWidth / 2;
+        let y = e.clientY - rect.top - lens.offsetHeight / 2;
+        
+        // Boundaries checks
+        if (x < 0) x = 0;
+        if (x > container.offsetWidth - lens.offsetWidth) x = container.offsetWidth - lens.offsetWidth;
+        if (y < 0) y = 0;
+        if (y > container.offsetHeight - lens.offsetHeight) y = container.offsetHeight - lens.offsetHeight;
+        
+        lens.style.left = `${x}px`;
+        lens.style.top = `${y}px`;
+        
+        // Move magnified background matching positions
+        const percentX = (x / (container.offsetWidth - lens.offsetWidth)) * 100;
+        const percentY = (y / (container.offsetHeight - lens.offsetHeight)) * 100;
+        lens.style.backgroundPosition = `${percentX}% ${percentY}%`;
+      });
+    }
+
+    // 360 degree drag rotation simulation
+    let isDragging360 = false;
+    let startX = 0;
+    
+    function start360Rotation(e) {
+      isDragging360 = true;
+      startX = e.clientX || e.touches[0].clientX;
+      
+      const moveHandler = (moveEvent) => {
+        if (!isDragging360) return;
+        const currentX = moveEvent.clientX || moveEvent.touches[0].clientX;
+        const deltaX = currentX - startX;
+        
+        if (Math.abs(deltaX) > 20) {
+          // Swap image source simulator
+          const img = document.getElementById("img-360");
+          if (deltaX > 0) {
+            img.src = activeProduct.primaryImage;
+          } else {
+            img.src = activeProduct.hoverImage;
+          }
+          startX = currentX;
+        }
+      };
+      
+      const stopHandler = () => {
+        isDragging360 = false;
+        document.removeEventListener("mousemove", moveHandler);
+        document.removeEventListener("mouseup", stopHandler);
+        document.removeEventListener("touchmove", moveHandler);
+        document.removeEventListener("touchend", stopHandler);
+      };
+      
+      document.addEventListener("mousemove", moveHandler);
+      document.addEventListener("mouseup", stopHandler);
+      document.addEventListener("touchmove", moveHandler, { passive: true });
+      document.addEventListener("touchend", stopHandler);
+    }
+
+    // Related Products matching categories
+    function renderRelatedGrid() {
+      const grid = document.getElementById("related-products-grid");
+      if (!grid) return;
+      
+      const matches = getProductsByCategory(activeProduct.category)
+        .filter(p => p.id !== activeProduct.id)
+        .slice(0, 4);
+        
+      grid.innerHTML = matches.map(p => `
+        <div class="product-card">
+          <div class="product-card-image-wrapper">
+            <div class="card-actions-top">
+              <span class="badge badge-accent">${p.tags[0] || p.category}</span>
+              <button class="wishlist-btn" data-id="${p.id}">&hearts;</button>
+            </div>
+            <img src="${p.primaryImage}" class="product-card-image primary-image" alt="${p.title}" />
+            <img src="${p.hoverImage}" class="product-card-image hover-image" alt="${p.title}" />
+            <div class="card-actions-hover">
+              <button class="btn btn-primary card-action-trigger" onclick="addToCart('${p.id}')">Add To Cart</button>
+              <button class="btn btn-secondary card-action-trigger" onclick="window.location.href='./product.html?id=${p.id}'">View</button>
+            </div>
+          </div>
+          <div class="product-card-details" onclick="window.location.href='./product.html?id=${p.id}'" style="cursor:pointer;">
+            <span class="product-brand">${p.brand}</span>
+            <h3 class="product-title">${p.title}</h3>
+            <div class="product-price-wrapper">
+              <span class="product-price">$${p.price}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Show/hide Sticky Buy box based on scroll height
+    function setupMobileBuyBoxObserver() {
+      const stickyBox = document.getElementById("sticky-box");
+      const actionBoxOffset = document.querySelector(".btn-primary").getBoundingClientRect().bottom + window.scrollY;
+      
+      window.addEventListener("scroll", () => {
+        if (window.innerWidth <= 768) {
+          if (window.scrollY > actionBoxOffset) {
+            stickyBox.style.display = "flex";
+          } else {
+            stickyBox.style.display = "none";
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

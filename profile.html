@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Client Dashboard</title>
+  <meta name="description" content="Manage your orders, addresses, coupons, settings, and track your loyalty tier points.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    @media (max-width: 991px) {
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    @media (max-width: 991px) {
+      .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--card-border);
+      }
+    }
+    
+    .sidebar-item-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: var(--border-radius-sm);
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-speed) ease;
+      background: transparent;
+    }
+    
+    @media (max-width: 991px) {
+      .sidebar-item-btn {
+        width: auto;
+        white-space: nowrap;
+        padding: 0.75rem 1rem;
+      }
+    }
+    
+    .sidebar-item-btn.active {
+      color: var(--text-primary);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+    }
+    
+    .sidebar-item-btn:hover {
+      color: var(--text-primary);
+      background: rgba(0,0,0,0.02);
+    }
+    
+    /* Loyalty Card tier gauge */
+    .loyalty-card {
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      background: var(--dark-gradient);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .loyalty-gauge {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      margin-top: 1.5rem;
+      overflow: hidden;
+    }
+    
+    .loyalty-progress {
+      width: 65%; /* Tiers completion */
+      height: 100%;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+      box-shadow: var(--shadow-glow);
+    }
+    
+    /* Order Logs Card */
+    .order-log-card {
+      border-radius: var(--border-radius-sm);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .order-status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 50px;
+      text-transform: uppercase;
+      background: rgba(0,128,0,0.06);
+      color: green;
+      border: 1px solid rgba(0,128,0,0.15);
+    }
+    
+    .order-status-badge.transit {
+      background: rgba(255,153,0,0.06);
+      color: #ff9900;
+      border-color: rgba(255,153,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar Wrapper -->
+  <header class="header-wrapper">
+    <nav class="navbar container">
+      <a href="./index.html" class="logo">AURA</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="./index.html" class="nav-link">Men</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Women</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Kids</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="./wishlist.html" class="nav-action-btn" aria-label="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-count wishlist-count-badge">0</span>
+        </a>
+        <a href="./cart.html" class="nav-action-btn cart-icon-wrapper" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge-count cart-count-badge">0</span>
+        </a>
+        <button class="btn btn-outline" style="padding:0.4rem 1rem; border-radius:50px; font-size:0.75rem;" onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container section" style="padding-top: 7rem;">
+    <!-- Welcome Header banner -->
+    <div style="margin-bottom: 3.5rem;">
+      <h1 style="font-size: 2.5rem;">Welcome back, <span id="client-name" style="color:var(--accent-color);">Client</span></h1>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">AURA Member Access Code: <span style="font-family: monospace; font-weight:700; color:var(--text-primary);" id="client-code">MEMBER-00000</span></p>
+    </div>
+    
+    <div class="dashboard-layout">
+      <!-- Left sidebar navigation -->
+      <aside class="sidebar-aside">
+        <ul class="sidebar-menu">
+          <li>
+            <button class="sidebar-item-btn active" onclick="switchDashboardTab('orders', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              My Orders
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-item-btn" onclick="switchDashboardTab('rewards', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+              Loyalty Circles
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-item-btn" onclick="switchDashboardTab('addresses', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Address Book
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-item-btn" onclick="switchDashboardTab('coupons', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              My Coupons
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-item-btn" onclick="switchDashboardTab('settings', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0 .33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              Account Settings
+            </button>
+          </li>
+        </ul>
+      </aside>
+      
+      <!-- Right side tabs content panels -->
+      <section class="dashboard-content-panel">
+        <!-- Tab 1: Orders -->
+        <div id="tab-orders" class="tab-content active">
+          <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Purchase Log</h2>
+          
+          <div class="order-log-card glass-panel anim-fade-in">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--card-border); padding-bottom:1rem; margin-bottom:1rem;">
+              <div>
+                <span class="order-status-badge transit">In Transit</span>
+                <span style="font-size:0.85rem; font-weight:700; display:block; margin-top:0.25rem;">Order ID: AURA-901842</span>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:0.8rem; color:var(--text-muted);">Placed on July 18, 2026</span>
+                <span style="display:block; font-weight:800; font-size:1rem; margin-top:0.25rem;">Total: $499.00</span>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1.5rem; align-items:center;">
+              <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=80" style="width:60px; height:80px; object-fit:cover; border-radius:6px;" alt="Order item" />
+              <div>
+                <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:700;">Tailored Premium Wool Blazer</h4>
+                <span style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-top:0.25rem;">Size: M &bull; Color: Charcoal Gray &bull; Qty: 1</span>
+                <span style="font-size:0.75rem; color:#ff9900; font-weight:600; display:block; margin-top:0.25rem;">Carrier status: Arriving tomorrow by DHL Express</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="order-log-card glass-panel anim-fade-in">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--card-border); padding-bottom:1rem; margin-bottom:1rem;">
+              <div>
+                <span class="order-status-badge">Delivered</span>
+                <span style="font-size:0.85rem; font-weight:700; display:block; margin-top:0.25rem;">Order ID: AURA-348210</span>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:0.8rem; color:var(--text-muted);">Placed on June 28, 2026</span>
+                <span style="display:block; font-weight:800; font-size:1rem; margin-top:0.25rem;">Total: $320.00</span>
+              </div>
+            </div>
+            
+            <div style="display:flex; gap:1.5rem; align-items:center;">
+              <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=80" style="width:60px; height:80px; object-fit:cover; border-radius:6px;" alt="Order item" />
+              <div>
+                <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:700;">Classic Retro Sneakers</h4>
+                <span style="font-size:0.8rem; color:var(--text-secondary); display:block; margin-top:0.25rem;">Size: 10 &bull; Color: White/Grey &bull; Qty: 1</span>
+                <span style="font-size:0.75rem; color:green; font-weight:600; display:block; margin-top:0.25rem;">Delivered on June 30, 2026. Hand-delivered to concierge.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tab 2: Loyalty circle rewards -->
+        <div id="tab-rewards" class="tab-content">
+          <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Luxury Loyalty Circle</h2>
+          
+          <div class="loyalty-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <span style="letter-spacing:3px; font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--accent-color);">Private Member Rank</span>
+                <h3 style="font-size:2rem; color:white; margin-top:0.25rem;" id="loyalty-rank">OBSIDIAN TIER ELITE</h3>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:900; font-size:2rem; color:white;">AURA</div>
+            </div>
+            
+            <div class="loyalty-gauge">
+              <div class="loyalty-progress" id="loyalty-gauge-bar"></div>
+            </div>
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; font-size:0.85rem;">
+              <span>Points Balance: <strong id="loyalty-points">250 AURA Points</strong></span>
+              <span style="opacity:0.7;">Next Tier: 500 Points (Gold Crown Tier)</span>
+            </div>
+          </div>
+          
+          <h3 style="margin-bottom:1rem; text-transform:uppercase; font-size:0.9rem; letter-spacing:1px;">Your Private Tier Privileges</h3>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; font-size:0.9rem; color:var(--text-secondary);">
+            <li style="display:flex; align-items:center; gap:0.5rem;">
+              <svg width="16" height="16" style="color:var(--accent-color);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Complimentary Priority Express Shipping on all orders.
+            </li>
+            <li style="display:flex; align-items:center; gap:0.5rem;">
+              <svg width="16" height="16" style="color:var(--accent-color);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Early access invitations to seasonal flash events (4 hours before release).
+            </li>
+            <li style="display:flex; align-items:center; gap:0.5rem;">
+              <svg width="16" height="16" style="color:var(--accent-color);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Dedicated concierge styling support line access.
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Tab 3: Addresses -->
+        <div id="tab-addresses" class="tab-content">
+          <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Shipping Directory</h2>
+          
+          <div class="glass-panel" style="padding:2rem; border-radius:var(--border-radius); position:relative; margin-bottom:2rem;">
+            <span class="badge badge-accent" style="position:absolute; top:1.5rem; right:1.5rem;">Default Shipping</span>
+            <h4 style="font-family:var(--font-sans); font-size:1rem; font-weight:700; margin-bottom:0.75rem;">Residential Villa Address</h4>
+            <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.6;" id="display-address">
+              1042 Fifth Avenue, <br>
+              New York, NY 10028 <br>
+              United States
+            </p>
+            <button class="btn btn-outline" style="margin-top:1.5rem; padding:0.5rem 1.2rem; border-radius:50px; font-size:0.8rem;" onclick="editAddressDialog()">Edit Details</button>
+          </div>
+        </div>
+        
+        <!-- Tab 4: Coupons -->
+        <div id="tab-coupons" class="tab-content">
+          <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Unlocked Client Vouchers</h2>
+          
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div class="glass-panel" style="padding:1.5rem; border-radius:var(--border-radius); border-left: 4px solid var(--accent-color);">
+              <span class="badge badge-accent" style="font-size:0.65rem;">AURA10</span>
+              <h4 style="font-family:var(--font-sans); font-size:1.1rem; margin-top:0.5rem; font-weight:800;">10% Off Entire Collection</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">Valid on all luxury designer pieces. Single use only.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding:1.5rem; border-radius:var(--border-radius); border-left: 4px solid var(--accent-color);">
+              <span class="badge badge-accent" style="font-size:0.65rem;">FIRST30</span>
+              <h4 style="font-family:var(--font-sans); font-size:1.1rem; margin-top:0.5rem; font-weight:800;">30% Off First Couture Order</h4>
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">Unlockable on new profiles for wool suits, midi dresses.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tab 5: Settings -->
+        <div id="tab-settings" class="tab-content">
+          <h2 style="font-size:1.6rem; margin-bottom:1.5rem;">Profile Settings</h2>
+          
+          <form onsubmit="handleSettingsUpdate(event)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+              <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">Display Name</label>
+                <input type="text" id="set-name" class="search-input" style="border:1px solid var(--card-border); background:var(--card-bg); border-radius:10px; padding:0.8rem 1rem; width:100%;" required />
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">Phone Coordinates</label>
+                <input type="text" id="set-phone" class="search-input" style="border:1px solid var(--card-border); background:var(--card-bg); border-radius:10px; padding:0.8rem 1rem; width:100%;" required />
+              </div>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:2rem;">
+              <label style="font-size:0.75rem; font-weight:700; text-transform:uppercase;">Delivery Address Coordinates</label>
+              <textarea id="set-address" rows="3" class="search-input" style="border:1px solid var(--card-border); background:var(--card-bg); border-radius:10px; padding:0.8rem 1rem; width:100%; font-family:inherit; resize:none;" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-press">Save Settings Coordinates</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center; font-size:0.8rem; opacity:0.5;">
+      &copy; 2026 AURA Fashion House. All Rights Reserved. Created by Antigravity Design.
+    </div>
+  </footer>
+
+  <!-- Floating Utilities -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Force verify logged in user on page load
+      const user = getLoggedUser();
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+      
+      // Load details into components
+      document.getElementById("client-name").textContent = user.name;
+      document.getElementById("client-code").textContent = `MEMBER-` + Math.abs(hashCode(user.email));
+      
+      document.getElementById("set-name").value = user.name;
+      document.getElementById("set-phone").value = user.phone;
+      document.getElementById("set-address").value = user.address;
+      
+      document.getElementById("display-address").innerHTML = user.address.replace(/\n/g, "<br>");
+      document.getElementById("loyalty-points").textContent = `${user.rewards} AURA Points`;
+      
+      // Update gauge percentage
+      const bar = document.getElementById("loyalty-gauge-bar");
+      const percentage = Math.min(100, (user.rewards / 500) * 100);
+      bar.style.width = `${percentage}%`;
+    });
+
+    function hashCode(str) {
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return hash;
+    }
+
+    function switchDashboardTab(tabId, btn) {
+      // Deactivate other tabs
+      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".sidebar-item-btn").forEach(b => b.classList.remove("active"));
+      
+      // Activate target
+      document.getElementById(`tab-${tabId}`).classList.add("active");
+      btn.classList.add("active");
+      
+      // Scroll slightly on mobile drawer stacks
+      if (window.innerWidth <= 991) {
+        document.querySelector(".dashboard-content-panel").scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function editAddressDialog() {
+      // Switch to settings tab automatically
+      const btn = document.querySelector('button[onclick*="settings"]');
+      switchDashboardTab('settings', btn);
+    }
+
+    function handleSettingsUpdate(e) {
+      e.preventDefault();
+      const user = getLoggedUser();
+      
+      user.name = document.getElementById("set-name").value;
+      user.phone = document.getElementById("set-phone").value;
+      user.address = document.getElementById("set-address").value;
+      
+      localStorage.setItem("aura_user", JSON.stringify(user));
+      
+      document.getElementById("client-name").textContent = user.name;
+      document.getElementById("display-address").innerHTML = user.address.replace(/\n/g, "<br>");
+      
+      showToast("Settings coordinates updated successfully!");
+    }
+  </script>
+</body>
+</html>

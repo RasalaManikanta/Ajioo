@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | My Wishlist</title>
+  <meta name="description" content="Manage your favorite luxury items. Move items quickly to your shopping bag or remove elements.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    
+    @media (max-width: 991px) {
+      .wishlist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .wishlist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar Wrapper -->
+  <header class="header-wrapper">
+    <nav class="navbar container">
+      <a href="./index.html" class="logo">AURA</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="./index.html" class="nav-link">Men</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Women</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Kids</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="./wishlist.html" class="nav-action-btn" aria-label="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-count wishlist-count-badge">0</span>
+        </a>
+        <a href="./cart.html" class="nav-action-btn cart-icon-wrapper" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge-count cart-count-badge">0</span>
+        </a>
+        <a href="./profile.html" class="nav-action-btn profile-nav-link" aria-label="My Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer">
+    <ul class="mobile-menu-links">
+      <li><a href="./index.html" class="nav-link">Men</a></li>
+      <li><a href="./index.html" class="nav-link">Women</a></li>
+      <li><a href="./index.html" class="nav-link">Kids</a></li>
+    </ul>
+  </div>
+
+  <main class="container section" style="padding-top: 7rem;">
+    <div class="section-title-wrapper" style="margin-bottom: 3rem; text-align: left;">
+      <h1 class="section-title" style="font-size: 2.2rem;">My Private Wishlist</h1>
+      <span class="section-subtitle" style="letter-spacing:1px; margin-top:0.25rem;">Curated Favorites Collection</span>
+    </div>
+    
+    <!-- Empty State -->
+    <div id="wishlist-empty-state" style="display:none; text-align:center; padding:5rem 2rem;">
+      <svg width="60" height="60" style="color:var(--text-muted); margin-bottom:1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      <h2 style="margin-bottom: 0.5rem;">Your Wishlist is Empty</h2>
+      <p style="color:var(--text-secondary); margin-bottom:2rem;">Save items while browsing to keep track of premium items you desire.</p>
+      <a href="./index.html" class="btn btn-primary">Start Curating Styles</a>
+    </div>
+
+    <!-- Wishlist items Grid -->
+    <div class="wishlist-grid" id="wishlist-items-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center; font-size:0.8rem; opacity:0.5;">
+      &copy; 2026 AURA Fashion House. All Rights Reserved. Created by Antigravity Design.
+    </div>
+  </footer>
+
+  <!-- Floating Utilities -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderWishlistPage();
+    });
+
+    function renderWishlistPage() {
+      const emptyState = document.getElementById("wishlist-empty-state");
+      const grid = document.getElementById("wishlist-items-grid");
+      
+      if (wishlist.length === 0) {
+        emptyState.style.display = "block";
+        grid.style.display = "none";
+        return;
+      }
+      
+      emptyState.style.display = "none";
+      grid.style.display = "grid";
+      
+      grid.innerHTML = wishlist.map(productId => {
+        const p = getProductById(productId);
+        if (!p) return "";
+        return `
+          <div class="product-card anim-fade-in" id="wish-card-${p.id}">
+            <div class="product-card-image-wrapper">
+              <div class="card-actions-top" style="justify-content: flex-end;">
+                <button class="wishlist-btn active" onclick="dismissWishlistItem('${p.id}')" aria-label="Remove from wishlist">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent-color)" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+              </div>
+              <img src="${p.primaryImage}" class="product-card-image primary-image" alt="${p.title}" />
+              <img src="${p.hoverImage}" class="product-card-image hover-image" alt="${p.title}" />
+              
+              <div class="card-actions-hover">
+                <button class="btn btn-primary card-action-trigger" onclick="moveWishCardToCart('${p.id}')">Move To Cart</button>
+              </div>
+            </div>
+            <div class="product-card-details" onclick="window.location.href='./product.html?id=${p.id}'" style="cursor:pointer;">
+              <span class="product-brand">${p.brand}</span>
+              <h3 class="product-title">${p.title}</h3>
+              <div class="product-price-wrapper">
+                <span class="product-price">$${p.price}</span>
+                <span class="product-original-price">$${p.originalPrice}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function dismissWishlistItem(productId) {
+      toggleWishlist(productId);
+      
+      const card = document.getElementById(`wish-card-${productId}`);
+      if (card) {
+        card.style.transform = "scale(0.8)";
+        card.style.opacity = "0";
+        setTimeout(() => {
+          renderWishlistPage();
+        }, 300);
+      }
+    }
+
+    function moveWishCardToCart(productId) {
+      const card = document.getElementById(`wish-card-${productId}`);
+      moveWishlistToCart(productId);
+      
+      if (card) {
+        animateFlyToCart(card);
+        card.style.transform = "scale(0.8)";
+        card.style.opacity = "0";
+        setTimeout(() => {
+          renderWishlistPage();
+        }, 300);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Shopping Bag</title>
+  <meta name="description" content="View items in your shopping bag, apply promotional coupons, calculate luxury delivery charges, and secure checkout.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  
+  <style>
+    .cart-container {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    .cart-items-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1.8fr 1fr 120px 40px;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+    }
+    
+    .cart-item img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: var(--border-radius-sm);
+    }
+    
+    .cart-item-info h3 {
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    
+    .cart-item-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    
+    .color-swatch-sm {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      border: 1px solid var(--card-border);
+    }
+    
+    .cart-summary-card {
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      position: sticky;
+      top: 100px;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    
+    .coupon-box {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-color);
+      border: 1px solid var(--card-border);
+      padding: 0.25rem;
+      border-radius: 50px;
+    }
+    
+    .coupon-input {
+      flex: 1;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+    
+    /* Order status progression bar */
+    .status-progression {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      position: relative;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .status-progression::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--card-border);
+      z-index: 1;
+      transform: translateY(-50%);
+    }
+    
+    .progression-step {
+      position: relative;
+      z-index: 2;
+      background: var(--secondary-color);
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    
+    .progression-step.active {
+      color: var(--accent-color);
+    }
+    
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--card-border);
+      background: var(--bg-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .progression-step.active .step-circle {
+      border-color: var(--accent-color);
+      background: var(--accent-gradient);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar Wrapper -->
+  <header class="header-wrapper">
+    <nav class="navbar container">
+      <a href="./index.html" class="logo">AURA</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="./index.html" class="nav-link">Men</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Women</a></li>
+        <li class="nav-item"><a href="./index.html" class="nav-link">Kids</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="./wishlist.html" class="nav-action-btn" aria-label="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="badge-count wishlist-count-badge">0</span>
+        </a>
+        <a href="./cart.html" class="nav-action-btn cart-icon-wrapper" aria-label="View Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge-count cart-count-badge">0</span>
+        </a>
+        <a href="./profile.html" class="nav-action-btn profile-nav-link" aria-label="My Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </a>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-drawer">
+    <ul class="mobile-menu-links">
+      <li><a href="./index.html" class="nav-link">Men</a></li>
+      <li><a href="./index.html" class="nav-link">Women</a></li>
+      <li><a href="./index.html" class="nav-link">Kids</a></li>
+    </ul>
+  </div>
+
+  <main class="container section" style="padding-top: 7rem;">
+    <!-- Order progression -->
+    <div class="status-progression">
+      <div class="progression-step active">
+        <div class="step-circle">1</div>
+        <span>Shopping Bag</span>
+      </div>
+      <div class="progression-step">
+        <div class="step-circle">2</div>
+        <span>Details</span>
+      </div>
+      <div class="progression-step">
+        <div class="step-circle">3</div>
+        <span>Payment</span>
+      </div>
+    </div>
+    
+    <div class="section-title-wrapper" style="margin-bottom: 2rem; text-align: left;">
+      <h1 class="section-title" style="font-size: 2.2rem;">Your Luxury Shopping Bag</h1>
+    </div>
+    
+    <!-- Empty State -->
+    <div id="cart-empty-state" style="display:none; text-align:center; padding:5rem 2rem;">
+      <svg width="60" height="60" style="color:var(--text-muted); margin-bottom:1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <h2 style="margin-bottom: 0.5rem;">Your Shopping Bag is Empty</h2>
+      <p style="color:var(--text-secondary); margin-bottom:2rem;">Add hand-tailored clothing items to define your private style collection.</p>
+      <a href="./index.html" class="btn btn-primary">Discover New Arrivals</a>
+    </div>
+
+    <!-- Active Cart Layout -->
+    <div class="cart-container" id="cart-active-layout">
+      <!-- Items List -->
+      <div class="cart-items-wrapper" id="cart-items-list">
+        <!-- Rendered dynamically -->
+      </div>
+      
+      <!-- Summary panel -->
+      <div class="cart-summary-card glass-panel">
+        <h3 style="margin-bottom: 1.5rem; text-transform:uppercase; letter-spacing:1px;">Summary</h3>
+        
+        <!-- Promo Coupon Apply box -->
+        <div class="coupon-box">
+          <input type="text" id="coupon-code" class="coupon-input" placeholder="Promo Coupon Code" />
+          <button class="btn btn-primary" style="padding:0.5rem 1.2rem; border-radius:50px; font-size:0.8rem;" onclick="handleCouponApply()">Apply</button>
+        </div>
+        
+        <!-- Coupon applied indicator -->
+        <div id="coupon-status" style="margin-bottom: 1.5rem; display:none; justify-content:space-between; align-items:center; background:rgba(0,128,0,0.06); padding:0.75rem; border-radius:10px; border:1px dashed rgba(0,128,0,0.2);">
+          <span style="font-size:0.85rem; font-weight:600; color:green;">Code <span id="active-code-lbl">AURA10</span> Applied!</span>
+          <button style="color:var(--accent-color); font-weight:700; font-size:0.8rem;" onclick="removeCoupon()">Remove</button>
+        </div>
+        
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">Bag Subtotal</span>
+          <span id="sum-subtotal">$000</span>
+        </div>
+        
+        <div class="summary-row" id="sum-discount-row" style="display:none; color:green; font-weight:600;">
+          <span>Coupon Discount</span>
+          <span id="sum-discount">-$000</span>
+        </div>
+        
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">Shipping Cost</span>
+          <span id="sum-shipping">$000</span>
+        </div>
+        
+        <div class="summary-row">
+          <span style="color:var(--text-secondary);">Estimated GST (18%)</span>
+          <span id="sum-gst">$000</span>
+        </div>
+        
+        <hr style="border:0; border-top:1px solid var(--card-border); margin:1.5rem 0;">
+        
+        <div class="summary-row" style="font-size: 1.3rem; font-weight: 800;">
+          <span>Order Total</span>
+          <span id="sum-total">$000</span>
+        </div>
+        
+        <button class="btn btn-primary btn-press" style="width:100%; margin-top:1.5rem; padding:1.1rem;" onclick="handleCheckout()">Proceed to Secure Checkout</button>
+        <p style="font-size:0.7rem; color:var(--text-muted); text-align:center; margin-top:1rem; display:flex; align-items:center; justify-content:center; gap:0.25rem;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          Encrypted Secure SSL payment channels active.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="text-align:center; font-size:0.8rem; opacity:0.5;">
+      &copy; 2026 AURA Fashion House. All Rights Reserved. Created by Antigravity Design.
+    </div>
+  </footer>
+
+  <!-- Floating Utilities -->
+  <button id="back-to-top" aria-label="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- JS Scripts -->
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/wishlist.js"></script>
+  <script src="./js/search.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/main.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCartPage();
+    });
+
+    function renderCartPage() {
+      const emptyState = document.getElementById("cart-empty-state");
+      const activeLayout = document.getElementById("cart-active-layout");
+      const listContainer = document.getElementById("cart-items-list");
+      
+      if (cart.length === 0) {
+        emptyState.style.display = "block";
+        activeLayout.style.display = "none";
+        return;
+      }
+      
+      emptyState.style.display = "none";
+      activeLayout.style.display = "grid";
+      
+      listContainer.innerHTML = cart.map(item => `
+        <div class="cart-item glass-panel anim-fade-in">
+          <img src="${item.image}" alt="${item.title}" />
+          
+          <div class="cart-item-info">
+            <span class="product-brand" style="font-size:0.7rem;">${item.brand}</span>
+            <h3>${item.title}</h3>
+            <div class="cart-item-meta">
+              Size: <strong>${item.size}</strong> &bull; Color: <span class="color-swatch-sm" style="background-color: ${item.color};"></span>
+            </div>
+            
+            <!-- Mobile quantity view wrapper -->
+            <div class="mobile-only" style="margin-top:0.5rem;">
+              <div class="quantity-control" style="scale:0.9;">
+                <span class="qty-btn" onclick="updateQuantity('${item.id}', '${item.size}', '${item.color}', ${item.quantity - 1})">&minus;</span>
+                <span class="qty-val">${item.quantity}</span>
+                <span class="qty-btn" onclick="updateQuantity('${item.id}', '${item.size}', '${item.color}', ${item.quantity + 1})">&plus;</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Desktop quantity cell -->
+          <div class="desktop-only">
+            <div class="quantity-control">
+              <span class="qty-btn" onclick="updateQuantity('${item.id}', '${item.size}', '${item.color}', ${item.quantity - 1})">&minus;</span>
+              <span class="qty-val">${item.quantity}</span>
+              <span class="qty-btn" onclick="updateQuantity('${item.id}', '${item.size}', '${item.color}', ${item.quantity + 1})">&plus;</span>
+            </div>
+          </div>
+          
+          <div style="font-weight:800; text-align:right;">
+            $${item.price * item.quantity}
+            ${item.quantity > 1 ? `<span style="display:block; font-size:0.75rem; color:var(--text-muted); font-weight:500;">($${item.price} each)</span>` : ""}
+          </div>
+          
+          <!-- Desktop remove icon button -->
+          <button class="cart-item-remove-desktop" aria-label="Remove item" style="color:var(--text-muted);" onclick="removeFromCart('${item.id}', '${item.size}', '${item.color}')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          
+          <!-- Mobile remove label button -->
+          <button class="cart-item-remove-mobile" style="display:none; color:var(--accent-color); font-size:0.75rem; font-weight:700;" onclick="removeFromCart('${item.id}', '${item.size}', '${item.color}')">Remove</button>
+        </div>
+      `).join("");
+      
+      // Update math totals panel
+      renderMathTotals();
+    }
+
+    function renderMathTotals() {
+      const totals = calculateCartTotals();
+      
+      document.getElementById("sum-subtotal").textContent = `$${totals.subtotal}`;
+      document.getElementById("sum-shipping").textContent = totals.shipping === 0 ? "FREE" : `$${totals.shipping}`;
+      document.getElementById("sum-gst").textContent = `$${Math.round(totals.gst)}`;
+      document.getElementById("sum-total").textContent = `$${Math.round(totals.total)}`;
+      
+      const discRow = document.getElementById("sum-discount-row");
+      const statusBox = document.getElementById("coupon-status");
+      
+      if (activeCoupon) {
+        discRow.style.display = "flex";
+        document.getElementById("sum-discount").textContent = `-$${Math.round(totals.discountAmount)}`;
+        statusBox.style.display = "flex";
+        document.getElementById("active-code-lbl").textContent = activeCoupon.code;
+        document.getElementById("coupon-code").value = activeCoupon.code;
+      } else {
+        discRow.style.display = "none";
+        statusBox.style.display = "none";
+        document.getElementById("coupon-code").value = "";
+      }
+    }
+
+    function handleCouponApply() {
+      const code = document.getElementById("coupon-code").value;
+      if (code) {
+        applyCoupon(code);
+      }
+    }
+
+    function handleCheckout() {
+      const user = getLoggedUser();
+      
+      // Redirect to login if user not verified
+      if (!user) {
+        showToast("Please login or create an account to checkout", "warning");
+        setTimeout(() => {
+          window.location.href = "./login.html?redirect=cart";
+        }, 1200);
+        return;
+      }
+      
+      showToast("Simulating order placement... Processing secure channels.");
+      
+      setTimeout(() => {
+        // Clear cart
+        cart = [];
+        saveCart();
+        showToast("Order placed successfully! Order ID: AURA-" + Math.floor(Math.random() * 900000 + 100000));
+        
+        // Render empty cart page
+        renderCartPage();
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
